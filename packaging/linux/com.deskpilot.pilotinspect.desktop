@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=PilotInspect
+GenericName=Software Explorer
+Comment=Find out how any software works, then craft your own
+Exec=pilotinspect %F
+TryExec=pilotinspect
+Icon=com.deskpilot.pilotinspect
+Terminal=false
+StartupNotify=false
+StartupWMClass=com.deskpilot.pilotinspect
+Categories=Development;Debugger;
+Keywords=reverse engineering;disassembler;binary;analysis;executable;decompiler;inspect;
