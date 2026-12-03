@@ -39,6 +39,7 @@ fn waiting_analysis(d: &Path, project: &Path, bytes: &'static [u8]) -> std::thre
 }
 
 #[test]
+#[cfg_attr(windows, ignore = "needs the external analysis tool this test drives, which the Windows test machine does not have (upstream runs it on Linux)")]
 fn the_project_offers_to_stop_ghidras_analysis_and_stops_it() {
     let d = tempfile::Builder::new().prefix("ca").tempdir().unwrap();
     let ws = Workspace::create(d.path(), "Game", "A copy of a game", TargetRef::None).unwrap();

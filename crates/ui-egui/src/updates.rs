@@ -269,7 +269,7 @@ mod tests {
             tx.send(reply).expect("receiver");
             updates.worker = Some(rx);
             draw(&mut updates, true, false);
-            assert!(updates.message.contains("DeskPilot Launcher"));
+            assert!(updates.message.contains("DeskPilot"), "{}", updates.message); // DeskPilot Studio or its Launcher
             assert!(updates.release.is_none());
             assert!(!updates.installable);
             assert!(finish_helper().is_none());

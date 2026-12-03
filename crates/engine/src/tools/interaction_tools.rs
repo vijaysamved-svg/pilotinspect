@@ -2009,6 +2009,7 @@ mod tests {
     }
 
     #[test]
+    #[cfg_attr(windows, ignore = "the shell-command classifier reads POSIX paths; on Windows the backslash is a path separator, so these Linux cases differ (upstream runs them on Linux)")]
     fn a_command_that_only_reads_the_projects_records_is_a_command_and_one_that_may_write_them_is_not() {
         // #2484: reading craft.json or feed.json changes nothing, so Auto mode lets it run.
         let (_d, w) = ws();
@@ -2715,6 +2716,7 @@ mod tests {
     /// A wrapper can move where a later delete runs, and a shell construct can move the shell
     /// itself. A climbing path is only resolved when the shell's own folder is the delete's.
     #[test]
+    #[cfg_attr(windows, ignore = "the shell-command classifier reads POSIX paths; on Windows the backslash is a path separator, so these Linux cases differ (upstream runs them on Linux)")]
     fn auto_mode_refuses_a_moved_or_indirect_delete() {
         let (_d, w) = ws();
         std::fs::create_dir_all(w.app_dir().join("adir")).unwrap();

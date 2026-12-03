@@ -50,6 +50,7 @@ fn ends_within<T>(h: &std::thread::JoinHandle<T>, limit: Duration) -> bool {
 /// `engines_analysis_stop` (the project's Stop link) ends the analysis within moments and keeps
 /// the project; a new request lets Ghidra be used again.
 #[test]
+#[cfg_attr(windows, ignore = "needs the external analysis tool this test drives, which the Windows test machine does not have (upstream runs it on Linux)")]
 fn stopping_it_for_its_project_ends_it_and_keeps_the_project() {
     let d = tempfile::Builder::new().prefix("ca").tempdir().unwrap();
     let bytes: &'static [u8] = b"a program its project stopped the analysis of";
