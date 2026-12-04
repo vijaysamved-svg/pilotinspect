@@ -54,7 +54,7 @@ fn quoted_table_headers_with_empty_flow_mappings_expand_in_place() {
 fn embedded_colon_in_plain_sibling_key_is_not_clobbered_or_removed() {
     let input = "mcp_servers:\n  pilotinspect:dev:\n    command: custom-dev\n";
     assert_eq!(
-        yaml::parse(input).unwrap()["mcp_servers"]["pilotinspect:dev"]["command"],
+        yaml::parse(input).unwrap()["mcp_servers"]["craft-anything:dev"]["command"],
         "custom-dev",
         "YAML plain scalar rules treat `pilotinspect:dev` as a single mapping key"
     );
@@ -64,6 +64,6 @@ fn embedded_colon_in_plain_sibling_key_is_not_clobbered_or_removed() {
     let entry = json!({"command": "prod-cli"});
     let updated = yaml::set(input, "mcp_servers", "pilotinspect", &entry).unwrap();
     let parsed = yaml::parse(&updated).unwrap();
-    assert_eq!(parsed["mcp_servers"]["pilotinspect:dev"]["command"], "custom-dev", "{updated}");
+    assert_eq!(parsed["mcp_servers"]["craft-anything:dev"]["command"], "custom-dev", "{updated}");
     assert_eq!(parsed["mcp_servers"]["pilotinspect"]["command"], "prod-cli", "{updated}");
 }

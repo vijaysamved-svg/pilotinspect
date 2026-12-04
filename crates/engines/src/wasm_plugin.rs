@@ -14,11 +14,11 @@ use wasmtime::{Config, Engine, Store, StoreLimits, StoreLimitsBuilder};
 /// The plugin API version this host speaks (`package pilotinspect:plugin@…` in plugin.wit).
 pub const API_VERSION: &str = "0.1.0";
 /// The interface a plugin exports to add tools, at [`API_VERSION`].
-pub const INTERFACE: &str = "pilotinspect:plugin/tools@0.1.0";
+pub const INTERFACE: &str = "craft-anything:plugin/tools@0.1.0";
 /// The interface a plugin exports to add checks, at [`API_VERSION`].
-pub const CHECKS_INTERFACE: &str = "pilotinspect:plugin/checks@0.1.0";
-const TOOLS_BASE: &str = "pilotinspect:plugin/tools";
-const CHECKS_BASE: &str = "pilotinspect:plugin/checks";
+pub const CHECKS_INTERFACE: &str = "craft-anything:plugin/checks@0.1.0";
+const TOOLS_BASE: &str = "craft-anything:plugin/tools";
+const CHECKS_BASE: &str = "craft-anything:plugin/checks";
 
 /// Whether a plugin built against API `found` works with this host (`ours`): semver, so the same
 /// major version, and for 0.x the same minor too. Patch versions only add optional JSON fields.
@@ -318,7 +318,7 @@ mod tests {
         assert!(!compatible("0.1", "0.1.0") && !compatible("x.y.z", "0.1.0"));
         let wat = pilotinspect_testkit::wasm_plugin::echo_plugin_wat(false);
         let newer_patch = WasmPlugin::from_bytes(wat.replace("tools@0.1.0", "tools@0.1.7").as_bytes()).unwrap();
-        assert_eq!(newer_patch.interfaces(), ["pilotinspect:plugin/tools@0.1.7"]);
+        assert_eq!(newer_patch.interfaces(), ["craft-anything:plugin/tools@0.1.7"]);
         assert_eq!(newer_patch.call("echo", &json!(1)).unwrap(), json!(1));
         let Err(e) = WasmPlugin::from_bytes(wat.replace("tools@0.1.0", "tools@0.2.0").as_bytes()) else { panic!("a 0.2 plugin loaded") };
         assert!(e.message.contains("0.2.0") && e.message.contains(API_VERSION), "{}", e.message);

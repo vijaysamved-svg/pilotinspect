@@ -63,7 +63,7 @@ pub fn component_wat(interface: &str, func: &str, param: &str, describe: &str, p
   (func $f (param "name" string) (param "{param}" string) (result string)
     (canon lift (core func $i "{func}") (memory (core memory $i "memory")) (realloc (core func $i "cabi_realloc"))))
   (instance $x (export "describe" (func $describe)) (export "{func}" (func $f)))
-  (export "pilotinspect:plugin/{interface}@0.1.0" (instance $x)))"#,
+  (export "craft-anything:plugin/{interface}@0.1.0" (instance $x)))"#,
         describe = wat_str(describe),
         prefix = wat_str(prefix),
         describe_len = describe.len(),
